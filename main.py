@@ -16,7 +16,7 @@ from telegram.ext import (
 )
 
 # APNA NAYA TOKEN YAHAN DALO - PURANA WALA REVOKE KAR DO, LEAK HO GAYA HAI
-BOT_TOKEN = "9204914240:AAGqlcTCfF4JQJ1UhVxSht58a1ww35q-A7I"
+BOT_TOKEN = "BOT TOKEN"
 
 GAMESKINBO_INFO_URL = "https://api.gameskinbo.com/ff-info/get"
 GAMESKINBO_API_KEY = "qPC7qm0qlgmAc8fjibeAIEmUq1b6HeK0Yu5aIE_xXgc"
