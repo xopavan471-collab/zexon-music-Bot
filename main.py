@@ -1,27 +1,10 @@
-import threading
-from http.server import BaseHTTPRequestHandler, HTTPServer
-
-class _HealthHandler(BaseHTTPRequestHandler):
-    def do_GET(self):
-        self.send_response(200)
-        self.end_headers()
-        self.wfile.write(b"OK")
-
-    def log_message(self, format, *args):
-        return
-
-def start_health_server():
-    port = int(os.getenv("PORT") or "8080")
-    server = HTTPServer(("0.0.0.0", port), _HealthHandler)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    
-
-
 import os
 import html
 import sqlite3
+import threading
 from datetime import datetime, timezone
 import aiohttp
+from flask import Flask
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.constants import ParseMode
 from telegram.ext import (
@@ -46,6 +29,18 @@ UPDATES_LINK = "https://t.me/zexon_Bot_updates"
 SUPPORT_LINK = "https://t.me/URL_Uploadex_Robot"
 ADMIN_IDS = {8562470788}
 DB_PATH = "bot_users.db"
+
+# --- PORT WALA JUGAAD START - ISKO MAT CHHEDNA ---
+flask_app = Flask(__name__)
+
+@flask_app.route('/')
+def home():
+    return "Free Fire Bot is Online!"
+
+def run_flask():
+    port = int(os.environ.get("PORT", 8000))
+    flask_app.run(host="0.0.0.0", port=port)
+# --- PORT WALA JUGAAD END ---
 
 def init_db():
     conn = sqlite3.connect(DB_PATH)
@@ -472,6 +467,8 @@ async def status_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 def main():
     init_db()
+    # Flask ko alag thread me chalao taaki Voroa ko PORT mil jaye, bot na ruke
+    threading.Thread(target=run_flask, daemon=True).start()
     app = Application.builder().token(BOT_TOKEN).build()
     app.add_handler(ChatJoinRequestHandler(on_join_request))
     app.add_handler(CommandHandler("start", start_cmd))
